@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "benty": {
+      "type": "http",
+      "url": "https://api.benty.space/mcp"
+    }
+  }
+}

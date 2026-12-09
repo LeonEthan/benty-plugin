@@ -1,0 +1,19 @@
+{
+  "name": "benty",
+  "version": "0.4.0",
+  "description": "Benty — cloud-backed editable graphic design canvas & Stage B black-box design engine for Claude Code and Codex.",
+  "author": {
+    "name": "Benty"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "benty",
+    "graphic-design",
+    "poster",
+    "editable-canvas",
+    "bento",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

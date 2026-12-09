@@ -1,0 +1,14 @@
+{
+  "name": "benty-marketplace",
+  "owner": {
+    "name": "Benty"
+  },
+  "plugins": [
+    {
+      "name": "benty",
+      "source": "./",
+      "description": "Create and visually edit layered posters, cards, and social graphics in Benty with hosted editable canvas collaboration.",
+      "version": "0.4.0"
+    }
+  ]
+}
