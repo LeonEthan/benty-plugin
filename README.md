@@ -1,38 +1,17 @@
-# Benty Thin Plugin (Claude Code & Codex)
+# Benty Thin Plugin (Codex App & Antigravity App)
 
-Zero local rendering runtime or font bundle is shipped in this plugin. All validation, deterministic layout scaffolding, sandboxed Chromium rendering, CJK font hosting, and managed/BYOK **image services** run on Benty (`benty.space`). **Benty does not provide LLM model service** — all LLM reasoning runs in your own Claude Code or Codex agent, and paid subscriptions/Credits apply strictly to Image Services (generation, editing, high-res exports).
+Zero local rendering runtime or font bundle is shipped in this plugin. All validation, hosted editable Bento canvas, sandboxed Chromium rendering, CJK font hosting, and encrypted BYOK **image services** run on Benty (`benty.space`). **Benty does not provide LLM model service** — all reasoning runs in your own Codex App or Antigravity App agent.
 
 ## 1. Account & Credentials
 
 Open `https://api.benty.space/console` (or `https://benty.space`) to:
-- Create a beta account or sign in with your API key (`BENTY_API_KEY`);
-- Manage allowlisted BYOK **image** keys (`openrouter`, `openai`, `dashscope`);
-- Inspect Image Credits balance, ledger entries, and upgrade links.
+- Sign in or onboard your **Benty MCP** workspace (`$12 USD / month` after a 3-day card-required trial);
+- Store allowlisted BYOK **image** keys (`openrouter`, `openai`, `dashscope`) with AES-256-GCM encryption;
+- Copy connection snippets for Codex App and Antigravity App.
 
-Benty also supports **MCP OAuth 2.1 PKCE** (`/.well-known/oauth-protected-resource`), so OAuth-capable clients can authorize directly in the browser without manually copying an API key.
+Benty supports **MCP OAuth 2.1 PKCE** (`/.well-known/oauth-protected-resource`) as well as Bearer API keys (`BENTY_API_KEY`).
 
-## 2. Claude Code
-
-### Option A: Install as a Claude Code Plugin (recommended)
-
-Inside Claude Code, add the Benty marketplace and install the plugin, then authorize via OAuth 2.1 when prompted:
-
-```sh
-/plugin marketplace add LeonEthan/benty-plugin
-/plugin install benty@benty-marketplace
-```
-
-Alternatively, clone `https://github.com/LeonEthan/benty-plugin` and point Claude Code at the repository root (contains `.claude-plugin/plugin.json`, `.mcp.json`, and `skills/benty/SKILL.md`).
-
-### Option B: Direct MCP Registration
-
-```sh
-export BENTY_API_KEY="benty_live_..."
-claude mcp add --transport http benty https://api.benty.space/mcp \
-  --header "Authorization: Bearer $BENTY_API_KEY"
-```
-
-## 3. Codex CLI
+## 2. Codex App / CLI
 
 ```sh
 export BENTY_API_KEY="benty_live_..."
@@ -49,15 +28,31 @@ url = "https://api.benty.space/mcp"
 bearer_token_env_var = "BENTY_API_KEY"
 ```
 
-Copy `skills/benty/SKILL.md` into your Codex skills directory.
+Copy `skills/benty/SKILL.md` into your Codex skills directory (`~/.codex/skills/benty/SKILL.md`).
 
 > **Codex Sandbox Note**: Under Codex's default `workspace-write` sandbox (`network_access=false`), local reference images ≤ 2 MiB can be uploaded via `design_asset_upload_inline`. For assets 2–16 MiB, enable network access so the shell can `curl -T` to the presigned staging URL.
 
-## 4. Hosted Canvas Collaboration & Optional Local Sync
+## 3. Antigravity App
 
-- Every artwork creation or revision returns a short-lived capability `canvasUrl` on `https://canvas.benty.space/a/...` (`#token=...`, scrubbed from the URL bar on load).
-- Inside the hosted Benty Canvas, open the **Notes** drawer to pin regions, submit feedback, and click **Copy Prompt for Claude Code / Codex** (`artworkId`, `expectedRevisionId`, `expectedNotesEpoch`, `clearAnnotationIds`).
-- Open the **History** drawer to **Hold Compare** any previous revision or **Restore** with CAS protection.
+Add Benty as a remote Streamable HTTP MCP server in `~/.gemini/config/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "benty": {
+      "url": "https://api.benty.space/mcp"
+    }
+  }
+}
+```
+
+Copy `skills/benty/SKILL.md` into `~/.gemini/config/skills/benty/SKILL.md` (or `.agents/skills/benty/SKILL.md` in your workspace).
+
+## 4. In-App Drag-and-Drop Canvas & Optional Local Sync
+
+- Every artwork creation or revision returns both `canvasUrl` and `embedCanvasUrl` on `https://canvas.benty.space/a/...` (`#token=...`, scrubbed from the URL bar on load).
+- **Codex App / Antigravity App side preview**: open `embedCanvasUrl` in the built-in preview panel for compact single-row controls, bottom-sheet Notes/History drawer, and side-by-side drag-and-drop layer editing.
+- **SEP-1865 MCP Apps hosts**: call `design_open_canvas` to render the interactive canvas inline via `ui://benty/canvas`, with one-click **Send to Agent** feedback directly back to chat.
 - Optional local YAML sync:
   ```sh
   BENTY_API_KEY="benty_live_..." node bin/benty-sync.mjs pull <artworkId>

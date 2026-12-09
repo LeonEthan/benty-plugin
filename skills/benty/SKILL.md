@@ -22,8 +22,16 @@ Create and iterate on editable static graphic designs backed by Benty's `molly-c
    - If the design includes Chinese / CJK copy, call `design_fonts_list` and register one of the hosted CJK fonts in `customFonts` using its exact `mediaPath` (built-in `Inter` covers Latin only; platform fonts do not count against artwork asset quotas).
 
 2. **Create or read the artwork**
-   - New design: call `design_create` with the requested `width`/`height` or `preset` (`square`, `portrait`, `story`, `landscape`, `long`, `poster`). Always share the returned `canvasUrl` with the user so they can directly drag layers, edit text, or place numbered annotations in the hosted Benty canvas.
+   - New design: call `design_create` with the requested `width`/`height` or `preset` (`square`, `portrait`, `story`, `landscape`, `long`, `poster`).
    - Existing artwork: call `design_get` with `summaryOnly: true` first to inspect element IDs, current `revisionId`, and any `pendingAnnotations` (plus `notesEpoch`) left by the user on the web canvas; fetch full YAML or specific `elementIds` only when needed.
+
+## In-App Drag-and-Drop Canvas
+
+Keep users inside their AI desktop app whenever the host supports embedded previews:
+
+- **Codex App / Antigravity App (built-in side preview panel)**: open the returned `embedCanvasUrl` (from `design_create`, `design_get`, or `design_open_canvas`) inside the app's side preview panel so the user can drag layers, edit text, and pin notes directly beside the chat.
+- **SEP-1865 MCP Apps hosts (Antigravity App, ChatGPT, VS Code, and compatible desktop hosts)**: call `design_open_canvas` (or rely on `_meta.ui.resourceUri` on `design_create`, `design_get`, `design_apply`, `design_patch`, and `design_compose_or_revise`) to render the interactive canvas inline.
+- **CLI / terminal fallback**: share `canvasUrl` so the user can open the full hosted canvas in their browser.
 
 3. **Add raster assets safely**
    - **Generated / edited images**: call `design_asset_generate` or `design_asset_edit` with a unique `idempotencyKey`. Never blindly retry a failed billed call with a new key; inspect the returned `ledgerState` first.

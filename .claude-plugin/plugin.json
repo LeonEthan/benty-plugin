@@ -1,7 +1,7 @@
 {
   "name": "benty",
   "version": "0.4.0",
-  "description": "Benty — cloud-backed editable graphic design canvas & Stage B black-box design engine for Claude Code and Codex.",
+  "description": "Benty — cloud-backed editable graphic design canvas & MCP rendering studio for Codex App and Antigravity App.",
   "author": {
     "name": "Benty"
   },
