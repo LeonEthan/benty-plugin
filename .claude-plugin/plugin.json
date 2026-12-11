@@ -1,7 +1,7 @@
 {
   "name": "benty",
-  "version": "0.4.0",
-  "description": "Benty — cloud-backed editable graphic design canvas & MCP rendering studio for Codex App and Antigravity App.",
+  "version": "0.5.0",
+  "description": "Benty — AI-native Obsidian Graphic Design Workbench & MCP Studio Plugin for Codex App and Antigravity App (Poster + Amazon A+ 970px).",
   "author": {
     "name": "Benty"
   },
@@ -10,8 +10,10 @@
     "benty",
     "graphic-design",
     "poster",
+    "aplus-ecommerce",
     "editable-canvas",
-    "bento",
+    "layer-decomposition",
+    "surface-flow",
     "mcp"
   ],
   "skills": "./skills/",

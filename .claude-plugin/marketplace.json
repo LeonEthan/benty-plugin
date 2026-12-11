@@ -7,8 +7,8 @@
     {
       "name": "benty",
       "source": "./",
-      "description": "Create and visually edit layered posters, cards, and social graphics in Benty with hosted editable canvas collaboration.",
-      "version": "0.4.0"
+      "description": "AI-native Obsidian Graphic Design Workbench & MCP Studio Plugin for Codex App and Antigravity App (Poster + Amazon A+ 970px).",
+      "version": "0.5.0"
     }
   ]
 }
