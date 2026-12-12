@@ -1,0 +1,58 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "benty",
+  "version": "0.6.0",
+  "description": "Create editable posters, key visuals and Amazon A+ pages. Benty uses the built-in image tool of the current Codex App or Antigravity App session when available.",
+  "author": {
+    "name": "Benty Studio",
+    "url": "https://benty.space"
+  },
+  "homepage": "https://benty.space",
+  "repository": "https://github.com/LeonEthan/benty-plugin",
+  "license": "Proprietary",
+  "keywords": [
+    "benty",
+    "graphic-design",
+    "poster",
+    "aplus-ecommerce",
+    "editable-canvas",
+    "layer-decomposition",
+    "surface-flow",
+    "mcp"
+  ],
+  "logo": "./assets/logo.png",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Benty",
+        "shortDescription": "Design posters & A+ canvases",
+        "longDescription": "Design layered posters, key visuals and Amazon A+ pages. Start with an editable layout or generate artwork with the image tool already available in your app. No separate image provider sign-in is required for built-in generation.\n\nEdit text and images independently, fill layout slots with reference images, annotate regions and export at up to 3× resolution. External image APIs and specialized model features are optional.",
+        "developerName": "Benty Studio",
+        "category": "Creativity",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "websiteURL": "https://benty.space",
+        "supportURL": "https://benty.space/#install",
+        "privacyPolicyURL": "https://benty.space/privacy",
+        "termsOfServiceURL": "https://benty.space/terms",
+        "defaultPrompt": [
+          "Open Benty Studio",
+          "Design a 3:4 minimalist poster",
+          "Create a 5-module Amazon A+ 970px page"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png",
+        "brandColor": "#C84B28"
+      },
+      "requires_local_executor": false,
+      "review": {
+        "prompts": [
+          "Create a 3:4 Swiss-grid poster layout in Layout-First (0 GEN) mode and open the interactive canvas.",
+          "Scaffold a 5-module Amazon A+ 970px e-commerce layout with native chart and table modules."
+        ]
+      }
+    }
+  }
+}

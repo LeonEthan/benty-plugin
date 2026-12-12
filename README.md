@@ -1,6 +1,8 @@
 # Benty MCP & Design Skill (Codex App & Antigravity App)
 
-Zero local rendering runtime or font bundle is shipped here. All validation, hosted editable Bento canvas, sandboxed Chromium rendering, CJK font hosting, and encrypted BYOK **image services** run on Benty (`benty.space`). **Benty does not provide LLM model service** — all reasoning runs in your own Codex App or Antigravity App agent.
+Benty uses the built-in image tool available in your signed-in Codex App or Antigravity App session by default. Connect your Benty workspace once. Generating images with your app requires no separate image provider login or API key. Availability and limits depend on the host session. If the tool is unavailable, continue with editable layouts or your own images. Benty never switches to a paid API automatically.
+
+Benty hosts editable canvases, image storage, CJK fonts, Chromium rendering and export. Your agent handles reasoning and image generation. External image APIs are optional. Specialized RGBA extraction needs a configured Gemini provider.
 
 ## 1. AI-Native Install (Paste Directly Into Your Agent)
 
@@ -24,19 +26,55 @@ Install Benty MCP and its design skill for me in Antigravity:
 3. Confirm once installed so I can reload Antigravity App and start designing with Benty.
 ```
 
-## 2. Account & Credentials
+## 2. Direct Studio Canvas, Account & Credentials
 
-Open `https://api.benty.space/console` (or `https://benty.space`) to:
-- Sign in or onboard your **Benty MCP** workspace (`$12 USD / month` after a 3-day card-required trial);
-- Store allowlisted BYOK **image** keys (`gemini`, `openrouter`, `openai`, `dashscope`) with AES-256-GCM encryption;
-- Copy 1-click Agent setup prompts for Codex App and Antigravity App.
+- **Direct Studio Canvas**: open `https://api.benty.space/studio` to jump straight into a clean darkroom canvas — choose Poster (`3:4`, `1:1`, `9:16`, `16:9`, `A4`) or Amazon A+ (`970×2680`, `970×600`, `970×300`, `1464×600`) presets or custom dimensions right on the canvas, with Smart Reflow resizing anytime mid-design.
+- **Account & BYOK Console**: open `https://api.benty.space/console` (or `https://benty.space`) to:
+  - Sign in or onboard your **Benty MCP** workspace (`$12 USD / month` after a 3-day card-required trial; cancel anytime during the trial for `$0` charged; fair use up to 1,000 cloud renders/month);
+  - Optionally store allowlisted BYOK **image** keys (`gemini`, `openrouter`, `openai`, `dashscope`) with AES-256-GCM encryption;
+  - Copy 1-click Agent setup prompts for Codex App and Antigravity App.
 
 Benty supports **MCP OAuth 2.1 PKCE** (`/.well-known/oauth-protected-resource`) as well as Bearer API keys (`BENTY_API_KEY`).
 
 <details>
-<summary>Manual Setup (Developers)</summary>
+<summary>Native Plugin CLI & Manual Setup (Developers)</summary>
 
-### Codex App / CLI
+### Native Plugin Install (Recommended for Local Testing & CLI)
+
+#### Codex App / CLI (via Marketplace)
+
+From GitHub:
+
+```sh
+codex plugin marketplace add LeonEthan/benty-plugin --ref main
+codex plugin add benty@benty-marketplace
+```
+
+Or from a local plugin checkout directory:
+
+```sh
+codex plugin marketplace add /path/to/benty-plugin
+codex plugin add benty@benty-marketplace
+```
+
+#### Antigravity App / CLI (via Native Plugin Bundle)
+
+Validate and install directly from GitHub or a local plugin checkout directory:
+
+```sh
+agy plugin validate --strict /path/to/benty-plugin
+agy plugin install /path/to/benty-plugin
+```
+
+Or install directly from GitHub:
+
+```sh
+agy plugin install https://github.com/LeonEthan/benty-plugin
+```
+
+### Manual MCP + Skill Setup
+
+#### Codex App / CLI
 
 ```sh
 export BENTY_API_KEY="benty_live_..."
@@ -57,7 +95,7 @@ Copy `skills/benty/SKILL.md` into `~/.codex/skills/benty/SKILL.md`.
 
 > **Codex Sandbox Note**: Under Codex's default `workspace-write` sandbox (`network_access=false`), local reference images ≤ 2 MiB can be uploaded via `design_asset_upload_inline`. For assets 2–16 MiB, enable network access so the shell can `curl -T` to the presigned staging URL.
 
-### Antigravity App
+#### Antigravity App
 
 Add Benty as a remote Streamable HTTP MCP server in `~/.gemini/config/mcp_config.json`:
 
@@ -73,14 +111,21 @@ Add Benty as a remote Streamable HTTP MCP server in `~/.gemini/config/mcp_config
 
 Copy `skills/benty/SKILL.md` into `~/.gemini/config/skills/benty/SKILL.md` (or `.agents/skills/benty/SKILL.md` in your workspace).
 
+### Local Development Override
+
+To test against a local self-hosted Benty server at `http://127.0.0.1:4080/mcp`:
+
+- For `benty-sync.mjs`, set `BENTY_URL="http://127.0.0.1:4080/mcp"` alongside `BENTY_API_KEY`.
+- For native plugin testing in Codex App / Antigravity App, create a temporary copy of this plugin directory, point `mcp.json` (and `mcp_config.json`) to `http://127.0.0.1:4080/mcp`, and install from that temporary copy without modifying the published manifest.
+
 </details>
 
 ## 3. Obsidian Studio Workbench (Poster & Amazon A+ 970px)
 
 - Every artwork creation or revision returns both `canvasUrl` and `embedCanvasUrl` on `https://canvas.benty.space/a/...` (`#token=...`, scrubbed from the URL bar on load).
 - **Layout-First (`0 GEN`) or Direct Generate**: design Swiss 6-column poster layouts (`3:4`, `1:1`, `9:16`) or 5-module **Amazon A+ 970px** e-commerce pages (including native editable `chart` and `table` blocks) with zero image generation before committing pixels, or generate directly into the Obsidian darkroom.
-- **One-Click Layer Decomposition & Banana 3 Flow**: decompose generated photos into an RGBA foreground subject + clean background plate, toggle **Flow** physical depth+normal SVG conforming (`成图 / 分屏 / UV`), drag subjects freely, and run **Non-Destructive Relight/Refine** (`0.00%` outside-halo drift) that automatically unfreezes back to live editable layers whenever you move an element—no re-decomposition needed.
-- **S/L/P Reference Lineage & Circle-to-Edit**: lock Subject / Lighting / Palette chips across A+ modules, re-sync only drifted modules, or freehand-circle `@区域N` directly on canvas to edit locally or send straight back to your Agent.
+- **One-Click Layer Decomposition & Banana 3 Flow**: decompose generated photos into an RGBA foreground subject + clean background plate, toggle **Flow** physical depth+normal SVG conforming (`Final / Split / UV`), drag subjects freely, and run **Non-Destructive Relight/Refine** (`0.00%` outside-halo drift) that automatically unfreezes back to live editable layers whenever you move an element—no re-decomposition needed.
+- **S/L/P Reference Lineage & Circle-to-Edit**: lock Subject / Lighting / Palette chips across A+ modules, re-sync only drifted modules, or freehand-circle regions directly on canvas to edit locally or send straight back to your Agent.
 - **Codex App / Antigravity App side preview**: open `embedCanvasUrl` in the built-in preview panel for compact single-row controls, collapsible Studio Rail, bottom-sheet Notes/History drawer, and side-by-side drag-and-drop editing.
 - **SEP-1865 MCP Apps hosts**: call `design_open_canvas` to render the interactive Obsidian Workbench inline via `ui://benty/canvas`, with one-click **Send to Agent** feedback directly back to chat.
 - Optional local YAML sync:
