@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "benty-nightly": {
+      "url": "https://api.benty.space/mcp"
+    }
+  }
+}

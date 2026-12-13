@@ -1,0 +1,20 @@
+{
+  "name": "benty-nightly-marketplace",
+  "interface": {
+    "displayName": "Benty Nightly"
+  },
+  "plugins": [
+    {
+      "name": "benty-nightly",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}
