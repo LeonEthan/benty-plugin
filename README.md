@@ -2,7 +2,7 @@
 
 Benty uses the built-in image tool available in your signed-in Codex App or Antigravity App session by default. Connect your Benty workspace once. Generating images with your app requires no separate image provider login or API key. Availability and limits depend on the host session. If the tool is unavailable, continue with editable layouts or your own images. Benty never switches to a paid API automatically.
 
-Benty hosts editable canvases, image storage, CJK fonts, Chromium rendering and export. Your agent handles reasoning and image generation. External image APIs are optional. Specialized RGBA extraction needs a configured Gemini provider.
+Benty hosts editable canvases, image storage, CJK fonts, Chromium rendering and export. Your agent handles reasoning. Image generation and editing are performed by Codex App or Antigravity App inside the host app; Benty only receives finished images and handles the canvas, rendering, and exports.
 
 ## 1. AI-Native Install (Paste Directly Into Your Agent)
 
@@ -40,7 +40,7 @@ Install Benty MCP and its design skill for me in Antigravity:
 - **Pro (`$12 USD / month`)**: everything in Free, plus **2× and 3× watermark-free exports** (`2×` and `3×` exports are Pro features; supports `1×`, `2×`, and `3×`), **up to 100 active artworks**, **1,000 user-initiated cloud renders / month** (fair use), and **5 GiB storage** (excluding export files).
 - **Cloud render counting & reset**: one monthly cloud render counts only a user-initiated preview or export of a finished image. Canvas thumbnails, version comparisons, and annotation snapshots do not count. Monthly render quotas reset on the UTC calendar month.
 - **Email verification**: account signup collects an email address, and email verification is required before user-initiated previews and exports.
-- **Image generation scope**: Benty does not include AI image generation or image editing. Generating or editing images uses your host app's built-in image tool or your own BYOK image provider API key, billed directly by that provider.
+- **Image generation scope**: Benty does not include AI image generation or image editing. Image generation and editing are performed by Codex App or Antigravity App inside the host app; Benty only receives finished images and handles the canvas, rendering, and exports.
 
 Benty supports **MCP OAuth 2.1 PKCE** (`/.well-known/oauth-protected-resource`) as well as Bearer API keys (`BENTY_API_KEY`).
 
