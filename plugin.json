@@ -44,7 +44,7 @@
         ],
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png",
-        "brandColor": "#C84B28"
+        "brandColor": "#26281F"
       },
       "requires_local_executor": false,
       "review": {

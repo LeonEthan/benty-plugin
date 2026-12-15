@@ -60,6 +60,15 @@ Only when the user explicitly chooses an external image API, pass `generationMod
 
 Benty workspace authentication is independent of the host's image allowance. Only for an actual Benty 401, reconnect Benty MCP through the host's normal sign-in. Missing image tools, image quotas and specialty provider errors are not Benty sign-in failures. Explain unavailable specialty features and keep the design usable.
 
+## Plans & Subscription Scope
+
+When asked what a Benty plan or subscription includes:
+- **Included in Benty**: hosted editable canvases (Hosted Bento Canvas), asset storage, cloud rendering previews (with no preview size limit), and watermark-free exports.
+- **Free (`$0`, permanent, no payment card needed)**: 3 active artworks, 40 user-initiated cloud renders per month, watermark-free `1×` exports only, previews with no size limit, and 250 MiB storage (excluding export files).
+- **Pro (`$12 USD / month`)**: everything in Free, plus `2×` and `3×` watermark-free exports (Pro-only scales; supports `1×`, `2×`, and `3×`), up to 100 active artworks, 1,000 user-initiated cloud renders per month (fair use), and 5 GiB storage (excluding export files).
+- **Counting, reset & verification**: one monthly cloud render counts only a user-initiated preview or export of a finished image (canvas thumbnails, version comparisons, and annotation snapshots do not count). Monthly render quotas reset on the UTC calendar month. Signup collects an email address, and email verification is required before user-initiated previews and exports.
+- **AI image generation & editing**: not included in a Benty subscription. Image generation and editing use the current host app's built-in image tool or the user's own BYOK image provider, billed directly by that provider. If a capability or quota is unavailable, explain the limit and keep the editable layout usable; never ask the user for an API key or switch providers.
+
 ## Core Rules & Safety
 
 1. **Discover format & fonts once per session**
@@ -68,7 +77,7 @@ Benty workspace authentication is independent of the host's image allowance. Onl
 
 2. **Keep users inside Codex App / Antigravity App**
    - **Built-in side preview panel**: when MCP Apps are unavailable, use `embedCanvasUrl` in a private host panel so the user can drag layers, switch between `Wireframe (0 GEN)` and `Darkroom` views, circle regions (`@RegionN`), and compare revisions beside chat.
-   - **SEP-1865 MCP Apps hosts**: call `design_open_canvas` once after setup to show the editor. Changes arrive live in the existing card. Give the user a short “Reopen Benty artwork <artworkId>” instruction in the final reply in case the host collapses tool results. Reopen on request.
+   - **SEP-1865 MCP Apps hosts**: call `design_open_canvas` once to show the editor. In multi-step turns that also edit or export, prefer calling `design_open_canvas` as the final Benty tool call (after finishing edits and exports) so hosts that collapse earlier tool cards keep the interactive canvas visible; later edits arrive live in an existing card. Keep a short “Reopen Benty artwork <artworkId>” fallback instruction in the final reply in case the host collapses tool results, and reopen on request.
    - **CLI / terminal fallback**: open `canvasUrl` privately for full-screen editing when requested.
 
 3. **Upload local assets & iterate with CAS safety**
@@ -77,6 +86,7 @@ Benty workspace authentication is independent of the host's image allowance. Onl
    - On `REVISION_CONFLICT` or `NOTES_EPOCH_CONFLICT`, call `design_get` first and merge cleanly without overwriting human edits.
 
 4. **Visual self-check & delivery**
-   - Call `design_render_preview` (and `region` crops for dense copy or tables) before delivering.
-   - Call `design_export` (`png` or `jpeg`, `scale: 1 | 2 | 3`) with the requested revision, format and scale.
-   - For **Save via Agent**, download the returned file in the foreground with a timeout. Save under the requested name without overwriting existing files. Verify its format and dimensions before giving its local path. Never report a queued or unfinished download as saved. Keep the signed URL out of chat. If saving is unavailable, explain the failure and point to **Export → Create download link → Copy link**. For link delivery, share a temporary link only when requested.
+   - **Monthly render budget**: every `design_render_preview` and every `design_export` consumes 1 monthly cloud render (Free: 40/month, Pro: 1,000/month). Do **not** call `design_render_preview` unconditionally before every `design_export`.
+   - Call `design_render_preview` (and `region` crops if needed) when visual QA is genuinely needed — such as after generating or placing images, checking dense typography, tables, or Amazon A+ modules, or when the user asks for a preview. Skip a redundant preview right before a straightforward `design_export` (such as a layout-first scaffold or an already-verified canvas).
+   - Call `design_export` (`png` or `jpeg`, `scale: 1 | 2 | 3`; Free: `1×`, Pro: `1×`/`2×`/`3×`) with the requested revision, format and scale.
+   - For **Save via Agent**, download the returned file in the foreground with a timeout. Save under the requested name without overwriting existing files. Verify its format and dimensions before giving its local path. Never report a queued or unfinished download as saved, and keep signed URLs out of chat. If the host declines or pauses for confirmation on an embedded widget download request, tell the user concisely to confirm in chat or use **Export → Create download link** (then **Copy link**) without printing signed URLs. If saving is otherwise unavailable, explain the failure and point to **Export → Create download link → Copy link**. For link delivery, share a temporary link only when requested.

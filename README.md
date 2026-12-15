@@ -30,9 +30,17 @@ Install Benty MCP and its design skill for me in Antigravity:
 
 - **Direct Studio Canvas**: open `https://api.benty.space/studio` to jump straight into a clean darkroom canvas — choose Poster (`3:4`, `1:1`, `9:16`, `16:9`, `A4`) or Amazon A+ (`970×2680`, `970×600`, `970×300`, `1464×600`) presets or custom dimensions right on the canvas, with Smart Reflow resizing anytime mid-design.
 - **Account & BYOK Console**: open `https://api.benty.space/console` (or `https://benty.space`) to:
-  - Sign in or onboard your **Benty MCP** workspace (`$12 USD / month` after a 3-day card-required trial; cancel anytime during the trial for `$0` charged; fair use up to 1,000 cloud renders/month);
+  - Sign in or create a permanent **Free** Benty MCP workspace (`$0`, no payment card needed), or upgrade to **Pro** (`$12 USD / month`) anytime;
   - Optionally store allowlisted BYOK **image** keys (`gemini`, `openrouter`, `openai`, `dashscope`) with AES-256-GCM encryption;
   - Copy 1-click Agent setup prompts for Codex App and Antigravity App.
+
+### Plans & Quotas
+
+- **Free (`$0`, permanent, no payment card needed)**: full remote MCP, Hosted Bento Canvas, encrypted BYOK image key vault, previews with no size limit, **3 active artworks**, **40 user-initiated cloud renders / month**, **1× exports only (watermark-free)**, and **250 MiB storage** (excluding export files).
+- **Pro (`$12 USD / month`)**: everything in Free, plus **2× and 3× watermark-free exports** (`2×` and `3×` exports are Pro features; supports `1×`, `2×`, and `3×`), **up to 100 active artworks**, **1,000 user-initiated cloud renders / month** (fair use), and **5 GiB storage** (excluding export files).
+- **Cloud render counting & reset**: one monthly cloud render counts only a user-initiated preview or export of a finished image. Canvas thumbnails, version comparisons, and annotation snapshots do not count. Monthly render quotas reset on the UTC calendar month.
+- **Email verification**: account signup collects an email address, and email verification is required before user-initiated previews and exports.
+- **Image generation scope**: Benty does not include AI image generation or image editing. Generating or editing images uses your host app's built-in image tool or your own BYOK image provider API key, billed directly by that provider.
 
 Benty supports **MCP OAuth 2.1 PKCE** (`/.well-known/oauth-protected-resource`) as well as Bearer API keys (`BENTY_API_KEY`).
 
