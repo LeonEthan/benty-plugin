@@ -5,7 +5,7 @@ description: "[Nightly] Use Benty for editable posters, key visuals, Amazon A+ p
 
 # Benty Studio (Nightly)
 
-> Nightly channel `benty-nightly` (`v0.6.0-nightly.20261213.c4a4ea4`, MCP endpoint `https://api.benty.space/mcp`). Keep stable `benty` disabled in the same host session so duplicate tools and skills are not loaded simultaneously.
+> Nightly channel `benty-nightly` (`v0.6.0-nightly.20261215.90f71fb`, MCP endpoint `https://api.benty.space/mcp`). Keep stable `benty` disabled in the same host session so duplicate tools and skills are not loaded simultaneously.
 
 Keep type, images, charts and tables individually editable. Use Benty MCP for the canvas, asset storage, previews and export. Keep the existing Benty connection.
 
@@ -19,7 +19,7 @@ Keep type, images, charts and tables individually editable. Use Benty MCP for th
 5. For a slot call `design_slot_place` with the confirmed `assetPath`, `expectedAssetSha256` set to the confirmation’s `sha256` (the stored file may have been normalized), `expectedSourceSha256` set to the brief’s `currentImageSha256` when present, `artworkId`, `slotId`, `prompt` set to its `basePrompt`, `expectedReferenceSig` set to its `referenceSig` and `expectedRevisionId` set to the brief revision. For a batch use each placement's new revision for the next. On conflict re-read the artwork and references before retrying. For standalone images use the confirmed media path as the image src in `design_patch`. Verify placement with a rendered preview.
 6. If the tool is unavailable, denied or out of quota, explain the limitation, keep the editable layout and offer a supplied image or retry. Never switch providers, trigger separate image sign-in, read credentials, request an API key or use a local sync CLI to get around a missing capability.
 
-Only when the user explicitly chooses an external image API, pass `generationMode: "byok"` and the requested provider. Include a unique `idempotencyKey` for standalone generation or edits. This route uses the configured Benty vault and returns the result directly. Do not also generate in the host.
+Image generation and editing are performed by Codex or Antigravity inside the host app using its built-in image tool; Benty only receives the finished images for canvas layout, rendering, and export. Direct server-side `generationMode: "byok"` is disabled.
 
 ## Zero-Friction Launch & Resume
 
@@ -35,9 +35,9 @@ Only when the user explicitly chooses an external image API, pass `generationMod
 ### Playbook A — Poster & Key Visual (`3:4`, `1:1`, `9:16`)
 1. **Optional Layout-First (`0 GEN`)**: Only when the user explicitly wants a wireframe blueprint before generating pixels, call `design_create` with `scenario: "poster"`, `layoutFirst: true`, `aspectRatio: "3:4" | "1:1" | "9:16"`, and real user-provided `title` / `headline` / `subtitle` (or `design_layout_blueprint` on an existing artwork). Zero image generation calls are spent.
 2. **Generate visuals** using the built-in workflow above. Put new images in their own layers and keep previous media available for undo.
-3. **Pre-Scan & Layer Decomposition**: For analysis-only requests, inspect `design_decompose_scan(includeImage: true)` and pass real objects and normalized boxes with that revision to `design_suggest_layers`, then stop. True RGBA extraction requires a separate configured Gemini provider. Never use that paid operation implicitly for ordinary generation or editing. Only with explicit consent to use the external Gemini provider for a split, pass `mode: "gemini"` and the provided `commandId` to `design_layer_decompose` to settle that exact request, including on failure. Call `design_decompose_scan` first to preview splittable semantic candidates and hotspots (either on the whole canvas or on an already-decomposed child sub-layer), then call `design_layer_decompose` (with `selectedLabels`, `decomposeAll`, `intentPrompt`, and `allowSecondary: true` when splitting a decomposed child layer) to separate an editable RGBA foreground subject + clean inpainted background plate (primary engine: BYOK Gemini Nano Banana 3) while keeping editable `molly-canvas/1` typography on top.
+3. **Pre-Scan & Layer Decomposition**: Use `design_decompose_scan(includeImage: true)` and pass real objects and normalized boxes with that revision to `design_suggest_layers` to inspect layers, semantic candidates, and regions (on the whole canvas or on an existing sub-layer). Direct server-side Gemini extraction (`mode: "gemini"`) is disabled. When separated or edited image layers are needed, generate or edit them in Codex or Antigravity using the host app's built-in image tool, upload the finished images, and place or patch them on the canvas while keeping editable `molly-canvas/1` typography on top.
 4. **Surface conforming**. To fit graphics or type to a curved object, call `design_surface_analyze` with `perceptionMode: "heuristic"`, then `design_surface_bind`. For optional local blending call `design_surface_harmonize` with `mode: "photometric"`. Inspect the result with `design_surface_get`.
-5. **Relighting**. After moving a separated foreground, use `design_composition_refine` with `mode: "photometric"` for local contact shadows. Keep the underlying layers editable. Always pass these local modes explicitly, including on older servers. Only select `"gemini"` with explicit consent for that paid external operation.
+5. **Relighting**. After moving a separated foreground, use `design_composition_refine` with `mode: "photometric"` for local contact shadows. Keep the underlying layers editable. Always pass these local modes explicitly, including on older servers. Direct server-side `"gemini"` mode is disabled.
 
 ### Playbook B — Amazon A+ 970px E-Commerce Landing Page
 1. **Layout-First 5-Module Blueprint (`0 GEN`)**: Call `design_create` with `scenario: "aplus"`, `layoutFirst: true` (and user-provided `title` / `headline` / `subtitle`) or `design_layout_blueprint` with `scenario: "aplus"`. This scaffolds a 970px multi-module page with 4 independent image slots (`slot_hero`, `slot_feature_1`, `slot_feature_2`, `slot_lifestyle`) plus native editable `molly-canvas/1` **`chart`** (`slot_chart`) and **`table`** (`slot_table`) modules with zero image generation calls.
@@ -62,6 +62,15 @@ Only when the user explicitly chooses an external image API, pass `generationMod
 
 Benty workspace authentication is independent of the host's image allowance. Only for an actual Benty 401, reconnect Benty MCP through the host's normal sign-in. Missing image tools, image quotas and specialty provider errors are not Benty sign-in failures. Explain unavailable specialty features and keep the design usable.
 
+## Plans & Subscription Scope
+
+When asked what a Benty plan or subscription includes:
+- **Included in Benty**: hosted editable canvases (Hosted Bento Canvas), asset storage, cloud rendering previews (with no preview size limit), and watermark-free exports.
+- **Free (`$0`, permanent, no payment card needed)**: 3 active artworks, 40 user-initiated cloud renders per month, watermark-free `1×` exports only, previews with no size limit, and 250 MiB storage (excluding export files).
+- **Pro (`$12 USD / month`)**: everything in Free, plus `2×` and `3×` watermark-free exports (Pro-only scales; supports `1×`, `2×`, and `3×`), up to 100 active artworks, 1,000 user-initiated cloud renders per month (fair use), and 5 GiB storage (excluding export files).
+- **Counting, reset & verification**: one monthly cloud render counts only a user-initiated preview or export of a finished image (canvas thumbnails, version comparisons, and annotation snapshots do not count). Monthly render quotas reset on the UTC calendar month. Signup collects an email address, and email verification is required before user-initiated previews and exports.
+- **AI image generation & editing**: not included in a Benty subscription. Image generation and editing are performed by Codex or Antigravity inside the host app; Benty only receives finished images and handles the canvas, rendering, and exports. If a capability or quota is unavailable, explain the limit and keep the editable layout usable; never ask the user for an API key or switch providers.
+
 ## Core Rules & Safety
 
 1. **Discover format & fonts once per session**
@@ -70,7 +79,7 @@ Benty workspace authentication is independent of the host's image allowance. Onl
 
 2. **Keep users inside Codex App / Antigravity App**
    - **Built-in side preview panel**: when MCP Apps are unavailable, use `embedCanvasUrl` in a private host panel so the user can drag layers, switch between `Wireframe (0 GEN)` and `Darkroom` views, circle regions (`@RegionN`), and compare revisions beside chat.
-   - **SEP-1865 MCP Apps hosts**: call `design_open_canvas` once after setup to show the editor. Changes arrive live in the existing card. Give the user a short “Reopen Benty artwork <artworkId>” instruction in the final reply in case the host collapses tool results. Reopen on request.
+   - **SEP-1865 MCP Apps hosts**: call `design_open_canvas` once to show the editor. In multi-step turns that also edit or export, prefer calling `design_open_canvas` as the final Benty tool call (after finishing edits and exports) so hosts that collapse earlier tool cards keep the interactive canvas visible; later edits arrive live in an existing card. Keep a short “Reopen Benty artwork <artworkId>” fallback instruction in the final reply in case the host collapses tool results, and reopen on request.
    - **CLI / terminal fallback**: open `canvasUrl` privately for full-screen editing when requested.
 
 3. **Upload local assets & iterate with CAS safety**
@@ -79,6 +88,7 @@ Benty workspace authentication is independent of the host's image allowance. Onl
    - On `REVISION_CONFLICT` or `NOTES_EPOCH_CONFLICT`, call `design_get` first and merge cleanly without overwriting human edits.
 
 4. **Visual self-check & delivery**
-   - Call `design_render_preview` (and `region` crops for dense copy or tables) before delivering.
-   - Call `design_export` (`png` or `jpeg`, `scale: 1 | 2 | 3`) with the requested revision, format and scale.
-   - For **Save via Agent**, download the returned file in the foreground with a timeout. Save under the requested name without overwriting existing files. Verify its format and dimensions before giving its local path. Never report a queued or unfinished download as saved. Keep the signed URL out of chat. If saving is unavailable, explain the failure and point to **Export → Create download link → Copy link**. For link delivery, share a temporary link only when requested.
+   - **Monthly render budget**: every `design_render_preview` and every `design_export` consumes 1 monthly cloud render (Free: 40/month, Pro: 1,000/month). Do **not** call `design_render_preview` unconditionally before every `design_export`.
+   - Call `design_render_preview` (and `region` crops if needed) when visual QA is genuinely needed — such as after generating or placing images, checking dense typography, tables, or Amazon A+ modules, or when the user asks for a preview. Skip a redundant preview right before a straightforward `design_export` (such as a layout-first scaffold or an already-verified canvas).
+   - Call `design_export` (`png` or `jpeg`, `scale: 1 | 2 | 3`; Free: `1×`, Pro: `1×`/`2×`/`3×`) with the requested revision, format and scale.
+   - For **Save via Agent**, download the returned file in the foreground with a timeout. Save under the requested name without overwriting existing files. Verify its format and dimensions before giving its local path. Never report a queued or unfinished download as saved, and keep signed URLs out of chat. If the host declines or pauses for confirmation on an embedded widget download request, tell the user concisely to confirm in chat or use **Export → Create download link** (then **Copy link**) without printing signed URLs. If saving is otherwise unavailable, explain the failure and point to **Export → Create download link → Copy link**. For link delivery, share a temporary link only when requested.
