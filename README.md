@@ -29,18 +29,18 @@ Install Benty MCP and its design skill for me in Antigravity:
 ## 2. Direct Studio Canvas, Account & Credentials
 
 - **Direct Studio Canvas**: open `https://api.benty.space/studio` to jump straight into a clean darkroom canvas — choose Poster (`3:4`, `1:1`, `9:16`, `16:9`, `A4`) or Amazon A+ (`970×2680`, `970×600`, `970×300`, `1464×600`) presets or custom dimensions right on the canvas, with Smart Reflow resizing anytime mid-design.
-- **Account & BYOK Console**: open `https://api.benty.space/console` (or `https://benty.space`) to:
+- **Studio Console**: open `https://api.benty.space/console` (or `https://benty.space`) to:
   - Sign in or create a permanent **Free** Benty MCP workspace (`$0`, no payment card needed), or upgrade to **Pro** (`$12 USD / month`) anytime;
-  - Optionally store allowlisted BYOK **image** keys (`gemini`, `openrouter`, `openai`, `dashscope`) with AES-256-GCM encryption;
-  - Copy 1-click Agent setup prompts for Codex App and Antigravity App.
+  - Copy 1-click Agent setup prompts for Codex App and Antigravity App;
+  - Manage or delete any previously saved legacy image API keys (direct external image API calls are disabled; previously saved keys are not used by Benty to call image models).
 
 ### Plans & Quotas
 
-- **Free (`$0`, permanent, no payment card needed)**: full remote MCP, Hosted Bento Canvas, encrypted BYOK image key vault, previews with no size limit, **3 active artworks**, **40 user-initiated cloud renders / month**, **1× exports only (watermark-free)**, and **250 MiB storage** (excluding export files).
+- **Free (`$0`, permanent, no payment card needed)**: full remote MCP, Hosted Bento Canvas, previews with no size limit, **3 active artworks**, **40 user-initiated cloud renders / month**, **1× exports only (watermark-free)**, and **250 MiB storage** (excluding export files).
 - **Pro (`$12 USD / month`)**: everything in Free, plus **2× and 3× watermark-free exports** (`2×` and `3×` exports are Pro features; supports `1×`, `2×`, and `3×`), **up to 100 active artworks**, **1,000 user-initiated cloud renders / month** (fair use), and **5 GiB storage** (excluding export files).
 - **Cloud render counting & reset**: one monthly cloud render counts only a user-initiated preview or export of a finished image. Canvas thumbnails, version comparisons, and annotation snapshots do not count. Monthly render quotas reset on the UTC calendar month.
 - **Email verification**: account signup collects an email address, and email verification is required before user-initiated previews and exports.
-- **Image generation scope**: Benty does not include AI image generation or image editing. Image generation and editing are performed by Codex App or Antigravity App inside the host app; Benty only receives finished images and handles the canvas, rendering, and exports.
+- **Image generation scope**: Benty does not include AI image generation or image editing, and does not sell or resell third-party LLM or image model credits. Benty's Skill can request image generation or editing through the host app's built-in image tools. OpenAI has announced Images 2.6 in Codex, and Google has announced Nano Banana 3 in Antigravity for eligible personal Google accounts. The host determines model availability and the version used in each session. Generation and editing run in the signed-in host app, and the resulting images are imported into Benty's editable canvas. See [Pricing](https://benty.space/pricing) and [Terms of Service](https://benty.space/terms) for full scope and Acceptable Use rules.
 
 Benty supports **MCP OAuth 2.1 PKCE** (`/.well-known/oauth-protected-resource`) as well as Bearer API keys (`BENTY_API_KEY`).
 
@@ -132,7 +132,7 @@ To test against a local self-hosted Benty server at `http://127.0.0.1:4080/mcp`:
 
 - Every artwork creation or revision returns both `canvasUrl` and `embedCanvasUrl` on `https://canvas.benty.space/a/...` (`#token=...`, scrubbed from the URL bar on load).
 - **Layout-First (`0 GEN`) or Direct Generate**: design Swiss 6-column poster layouts (`3:4`, `1:1`, `9:16`) or 5-module **Amazon A+ 970px** e-commerce pages (including native editable `chart` and `table` blocks) with zero image generation before committing pixels, or generate directly into the Obsidian darkroom.
-- **One-Click Layer Decomposition & Banana 3 Flow**: decompose generated photos into an RGBA foreground subject + clean background plate, toggle **Flow** physical depth+normal SVG conforming (`Final / Split / UV`), drag subjects freely, and run **Non-Destructive Relight/Refine** (`0.00%` outside-halo drift) that automatically unfreezes back to live editable layers whenever you move an element—no re-decomposition needed.
+- **Layer Decomposition & Surface Flow**: decompose generated photos into an RGBA foreground subject + clean background plate locally, toggle **Flow** physical depth+normal SVG conforming (`Final / Split / UV`), drag subjects freely, and run **Non-Destructive Relight/Refine** (`0.00%` outside-halo drift) that automatically unfreezes back to live editable layers whenever you move an element—no re-decomposition needed.
 - **S/L/P Reference Lineage & Circle-to-Edit**: lock Subject / Lighting / Palette chips across A+ modules, re-sync only drifted modules, or freehand-circle regions directly on canvas to edit locally or send straight back to your Agent.
 - **Codex App / Antigravity App side preview**: open `embedCanvasUrl` in the built-in preview panel for compact single-row controls, collapsible Studio Rail, bottom-sheet Notes/History drawer, and side-by-side drag-and-drop editing.
 - **SEP-1865 MCP Apps hosts**: call `design_open_canvas` to render the interactive Obsidian Workbench inline via `ui://benty/canvas`, with one-click **Send to Agent** feedback directly back to chat.
