@@ -28,7 +28,7 @@ Install Benty MCP and its design skill for me in Antigravity:
 
 ## 2. Direct Studio Canvas, Account & Credentials
 
-- **Direct Studio Canvas**: open `https://api.benty.space/studio` to jump straight into a clean darkroom canvas — choose Poster (`3:4`, `1:1`, `9:16`, `16:9`, `A4`) or Amazon A+ (`970×2680`, `970×600`, `970×300`, `1464×600`) presets or custom dimensions right on the canvas, with Smart Reflow resizing anytime mid-design.
+- **Direct Studio Canvas**: open `https://api.benty.space/studio` to jump straight into a clean blank canvas — choose Poster (`3:4`, `1:1`, `9:16`, `16:9`, `A4`) or Amazon A+ (`970×2680`, `970×600`, `970×300`, `1464×600`) presets or custom dimensions right on the canvas, with Smart Reflow resizing anytime mid-design.
 - **Studio Console**: open `https://api.benty.space/console` (or `https://benty.space`) to:
   - Sign in or create a permanent **Free** Benty MCP workspace (`$0`, no payment card needed), or upgrade to **Pro** (`$12 USD / month`) anytime;
   - Copy 1-click Agent setup prompts for Codex App and Antigravity App;
@@ -134,8 +134,7 @@ To test against a local self-hosted Benty server at `http://127.0.0.1:4080/mcp`:
 - **Layout-First (`0 GEN`) or Direct Generate**: design Swiss 6-column poster layouts (`3:4`, `1:1`, `9:16`) or 5-module **Amazon A+ 970px** e-commerce pages (including native editable `chart` and `table` blocks) with zero image generation before committing pixels, or generate directly into the Obsidian darkroom.
 - **Layer Decomposition & Surface Flow**: decompose generated photos into an RGBA foreground subject + clean background plate locally, toggle **Flow** physical depth+normal SVG conforming (`Final / Split / UV`), drag subjects freely, and run **Non-Destructive Relight/Refine** (`0.00%` outside-halo drift) that automatically unfreezes back to live editable layers whenever you move an element—no re-decomposition needed.
 - **S/L/P Reference Lineage & Circle-to-Edit**: lock Subject / Lighting / Palette chips across A+ modules, re-sync only drifted modules, or freehand-circle regions directly on canvas to edit locally or send straight back to your Agent.
-- **Codex App / Antigravity App side preview**: open `embedCanvasUrl` in the built-in preview panel for compact single-row controls, collapsible Studio Rail, bottom-sheet Notes/History drawer, and side-by-side drag-and-drop editing.
-- **SEP-1865 MCP Apps hosts**: call `design_open_canvas` to render the interactive Obsidian Workbench inline via `ui://benty/canvas`, with one-click **Send to Agent** feedback directly back to chat.
+- **Browser-first Studio Workbench**: every canvas launch opens `embedCanvasUrl` in the host's built-in side browser first (compact single-row controls, collapsible Studio Rail, bottom-sheet Notes/History drawer, and side-by-side drag-and-drop editing) and falls back to `canvasUrl` in your system default browser—never a cramped inline chat widget. Live SSE keeps the open browser canvas synced with agent edits automatically.
 - Optional local YAML sync:
   ```sh
   BENTY_API_KEY="benty_live_..." node bin/benty-sync.mjs pull <artworkId>
