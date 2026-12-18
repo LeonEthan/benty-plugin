@@ -1,6 +1,6 @@
 # Benty Nightly MCP & Design Skill (Codex App & Antigravity App)
 
-> **Nightly Preview Channel (`benty-nightly` v0.6.0-nightly.20261217.cb94a88)** targeting `https://api.benty.space/mcp`.
+> **Nightly Preview Channel (`benty-nightly` v0.6.0-nightly.20261218.f59ab16)** targeting `https://api.benty.space/mcp`.
 > Keep stable `benty` and `benty-nightly` mutually exclusive in the same host session so your Agent does not load duplicate MCP tools or skills. For the stable release, use the `main` branch of `LeonEthan/benty-plugin`.
 
 Benty uses the built-in image tool available in your signed-in Codex App or Antigravity App session by default. Connect your Benty workspace once. Generating images with your app requires no separate image provider login or API key. Availability and limits depend on the host session. If the tool is unavailable, continue with editable layouts or your own images. Benty never switches to a paid API automatically.
@@ -134,8 +134,8 @@ To test against a local self-hosted Benty server at `http://127.0.0.1:4080/mcp`:
 ## 3. Obsidian Studio Workbench (Poster & Amazon A+ 970px)
 
 - Every artwork creation or revision returns both `canvasUrl` and `embedCanvasUrl` on `https://canvas.benty.space/a/...` (`#token=...`, scrubbed from the URL bar on load).
-- **Layout-First (`0 GEN`) or Direct Generate**: design Swiss 6-column poster layouts (`3:4`, `1:1`, `9:16`) or 5-module **Amazon A+ 970px** e-commerce pages (including native editable `chart` and `table` blocks) with zero image generation before committing pixels, or generate directly into the Obsidian darkroom.
-- **Layer Decomposition & Surface Flow**: decompose generated photos into an RGBA foreground subject + clean background plate locally, toggle **Flow** physical depth+normal SVG conforming (`Final / Split / UV`), drag subjects freely, and run **Non-Destructive Relight/Refine** (`0.00%` outside-halo drift) that automatically unfreezes back to live editable layers whenever you move an element—no re-decomposition needed.
+- **Layout-First (`0 GEN`) or Host-App Pixel Workflow**: design Swiss 6-column poster layouts (`3:4`, `1:1`, `9:16`) or 5-module **Amazon A+ 970px** e-commerce pages (including native editable `chart` and `table` blocks) with zero image generation before committing pixels, or generate and edit images inside Codex App or Antigravity App and import them into the canvas.
+- **Layer Inspection, Surface Flow & Photometric Relight**: pre-scan and suggest candidate regions via `design_decompose_scan` and `design_suggest_layers`, generate or separate image layers in Codex App or Antigravity App via the host app's built-in image tool and upload them into editable canvas layers (direct server-side `design_layer_decompose` is disabled with `DIRECT_IMAGE_MODEL_DISABLED`), toggle local **Surface Flow** physical depth-and-normal SVG conforming (`Final / Split / UV`), and run local **Photometric Relight/Refine** (`0.00%` outside-halo drift) while keeping underlying layers editable.
 - **S/L/P Reference Lineage & Circle-to-Edit**: lock Subject / Lighting / Palette chips across A+ modules, re-sync only drifted modules, or freehand-circle regions directly on canvas to edit locally or send straight back to your Agent.
 - **Browser-first Studio Workbench**: every canvas launch opens `embedCanvasUrl` in the host's built-in side browser first (compact single-row controls, collapsible Studio Rail, bottom-sheet Notes/History drawer, and side-by-side drag-and-drop editing) and falls back to `canvasUrl` in your system default browser—never a cramped inline chat widget. Live SSE keeps the open browser canvas synced with agent edits automatically.
 - Optional local YAML sync:
