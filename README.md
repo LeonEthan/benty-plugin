@@ -1,6 +1,6 @@
 # Benty Nightly MCP & Design Skill (Codex App & Antigravity App)
 
-> **Nightly Preview Channel (`benty-nightly` v0.6.0-nightly.20261218.f59ab16)** targeting `https://api.benty.space/mcp`.
+> **Nightly Preview Channel (`benty-nightly` v0.6.0-nightly.20261220.1550c05)** targeting `https://api.benty.space/mcp`.
 > Keep stable `benty` and `benty-nightly` mutually exclusive in the same host session so your Agent does not load duplicate MCP tools or skills. For the stable release, use the `main` branch of `LeonEthan/benty-plugin`.
 
 Benty uses the built-in image tool available in your signed-in Codex App or Antigravity App session by default. Connect your Benty workspace once. Generating images with your app requires no separate image provider login or API key. Availability and limits depend on the host session. If the tool is unavailable, continue with editable layouts or your own images. Benty never switches to a paid API automatically.
@@ -24,7 +24,7 @@ Install Benty Nightly MCP and its design skill for me in Codex:
 
 ```text
 Install Benty Nightly MCP and its design skill for me in Antigravity:
-1. Add the remote Streamable HTTP MCP server "benty-nightly" with "url": "https://api.benty.space/mcp" under "mcpServers" in ~/.gemini/config/mcp_config.json.
+1. Add the remote Streamable HTTP MCP server "benty-nightly" with "url": "https://api.benty.space/mcp" under "mcpServers" in ~/.gemini/config/mcp_config.json (use OAuth 2.1 browser sign-in by default, or an Authorization Bearer header if I provide a key).
 2. Download https://raw.githubusercontent.com/LeonEthan/benty-plugin/nightly/skills/benty-nightly/SKILL.md to ~/.gemini/config/skills/benty-nightly/SKILL.md.
 3. Confirm once installed so I can reload Antigravity App and start testing Benty Nightly (disable stable `benty` first so duplicate tools are not active).
 ```
@@ -136,8 +136,8 @@ To test against a local self-hosted Benty server at `http://127.0.0.1:4080/mcp`:
 - Every artwork creation or revision returns both `canvasUrl` and `embedCanvasUrl` on `https://canvas.benty.space/a/...` (`#token=...`, scrubbed from the URL bar on load).
 - **Layout-First (`0 GEN`) or Host-App Pixel Workflow**: design Swiss 6-column poster layouts (`3:4`, `1:1`, `9:16`) or 5-module **Amazon A+ 970px** e-commerce pages (including native editable `chart` and `table` blocks) with zero image generation before committing pixels, or generate and edit images inside Codex App or Antigravity App and import them into the canvas.
 - **Layer Inspection, Surface Flow & Photometric Relight**: pre-scan and suggest candidate regions via `design_decompose_scan` and `design_suggest_layers`, generate or separate image layers in Codex App or Antigravity App via the host app's built-in image tool and upload them into editable canvas layers (direct server-side `design_layer_decompose` is disabled with `DIRECT_IMAGE_MODEL_DISABLED`), toggle local **Surface Flow** physical depth-and-normal SVG conforming (`Final / Split / UV`), and run local **Photometric Relight/Refine** (`0.00%` outside-halo drift) while keeping underlying layers editable.
-- **S/L/P Reference Lineage & Circle-to-Edit**: lock Subject / Lighting / Palette chips across A+ modules, re-sync only drifted modules, or freehand-circle regions directly on canvas to edit locally or send straight back to your Agent.
-- **Browser-first Studio Workbench**: every canvas launch opens `embedCanvasUrl` in the host's built-in side browser first (compact single-row controls, collapsible Studio Rail, bottom-sheet Notes/History drawer, and side-by-side drag-and-drop editing) and falls back to `canvasUrl` in your system default browser—never a cramped inline chat widget. Live SSE keeps the open browser canvas synced with agent edits automatically.
+- **S/L/P Reference Lineage & Brush Region Masks**: lock Subject / Lighting / Palette chips across A+ modules, re-sync only drifted modules, or paint a region mask directly on canvas (**Save region**) so your next prompt in Codex App or Antigravity App targets that exact area.
+- **Right-Side-Panel MCP App Workbench**: `design_open_canvas` and `design_create` open the hosted canvas (`ui://benty/canvas`) directly in the right side panel of Codex App (right-panel tab) or Antigravity App (`aux_pane` with `hideFloatingComposer: true`, zero-LLM side-pane entry). The canvas removes floating chat bars and selection toolbars so you type all design prompts in your native host chat, while layer selections, brush mask saves, and direct edits stream live via SSE and sync silently via `ui/update-model-context`. CLI sessions and non-MCP-App hosts fall back to `embedCanvasUrl` in a side browser or `canvasUrl` in your system default browser.
 - Optional local YAML sync:
   ```sh
   BENTY_API_KEY="benty_live_..." node bin/benty-sync.mjs pull <artworkId>
