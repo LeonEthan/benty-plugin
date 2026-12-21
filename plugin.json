@@ -26,7 +26,7 @@
       "interface": {
         "displayName": "Benty",
         "shortDescription": "Design posters & A+ canvases",
-        "longDescription": "Design layered posters, key visuals and Amazon A+ pages. Start with an editable layout or generate artwork with the image tool already available in your app. No separate image provider sign-in is required for built-in generation.\n\nEdit text and images independently, fill layout slots with reference images, annotate regions and export at up to 3× resolution. External image APIs and specialized model features are optional.",
+        "longDescription": "Design layered posters, key visuals and Amazon A+ pages. Start with an editable layout or generate artwork with the image tool already available in your app. No separate image provider sign-in is required for built-in generation.\n\nEdit text and images independently, fill layout slots with reference images, annotate regions and export at up to 3× resolution.",
         "developerName": "Benty Studio",
         "category": "Creativity",
         "capabilities": [

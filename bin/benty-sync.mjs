@@ -11,7 +11,17 @@
  *   BENTY_API_KEY  Bearer API key or OAuth access token
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import {
+  chmodSync,
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import path from 'node:path';
 
 const USAGE = [
@@ -216,6 +226,39 @@ function printPendingAnnotations(got) {
   }
 }
 
+function assertNotSymlink(targetPath) {
+  let lst = null;
+  try {
+    lst = lstatSync(targetPath);
+  } catch (err) {
+    if (err && typeof err === 'object' && 'code' in err && err.code === 'ENOENT') {
+      return;
+    }
+    throw err;
+  }
+  if (lst.isSymbolicLink()) {
+    throw new Error(`Refusing symlink target: ${targetPath}`);
+  }
+}
+
+function writeFileAtomic(targetPath, content, mode = 0o644) {
+  assertNotSymlink(targetPath);
+  const dir = path.dirname(targetPath);
+  mkdirSync(dir, { recursive: true });
+  const tmpPath = path.join(
+    dir,
+    `.${path.basename(targetPath)}.tmp-${process.pid}-${randomBytes(4).toString('hex')}`
+  );
+  try {
+    writeFileSync(tmpPath, content, { encoding: 'utf8', mode });
+    chmodSync(tmpPath, mode);
+    renameSync(tmpPath, targetPath);
+  } catch (err) {
+    rmSync(tmpPath, { force: true });
+    throw err;
+  }
+}
+
 async function main() {
   const { cmd, artworkId, workdir } = parseCliArgs(process.argv.slice(2));
   const mcpUrl = process.env.BENTY_URL || 'https://api.benty.space/mcp';
@@ -228,6 +271,8 @@ async function main() {
 
   const lockPath = path.join(workdir, '.benty-sync.json');
   const yamlPath = path.join(workdir, 'design.yaml');
+  assertNotSymlink(lockPath);
+  assertNotSymlink(yamlPath);
 
   if (cmd === 'pull') {
     const got = await callMcpTool(mcpUrl, token, 'design_get', {
@@ -237,20 +282,19 @@ async function main() {
     if (!got.ok) {
       throw new Error(`pull failed: ${formatToolError(got, '', got)}`);
     }
-    mkdirSync(workdir, { recursive: true });
-    writeFileSync(yamlPath, got.yaml ?? '', 'utf8');
-    writeFileSync(
+    writeFileAtomic(yamlPath, got.yaml ?? '', 0o644);
+    writeFileAtomic(
       lockPath,
       JSON.stringify(
         {
           artworkId: got.artworkId,
           revisionId: got.revisionId,
-          canvasUrl: got.canvasUrl,
           ...(typeof got.notesEpoch === 'number' ? { notesEpoch: got.notesEpoch } : {}),
         },
         null,
         2
-      ) + '\n'
+      ) + '\n',
+      0o600
     );
     console.log(`Pulled ${got.artworkId} @ ${got.revisionId} -> ${yamlPath}`);
     printPendingAnnotations(got);
@@ -258,6 +302,8 @@ async function main() {
     if (!existsSync(lockPath) || !existsSync(yamlPath)) {
       throw new Error('push failed: missing .benty-sync.json or design.yaml; run pull first.');
     }
+    assertNotSymlink(lockPath);
+    assertNotSymlink(yamlPath);
     const lock = JSON.parse(readFileSync(lockPath, 'utf8'));
     const yamlText = readFileSync(yamlPath, 'utf8');
     const applied = await callMcpTool(mcpUrl, token, 'design_apply', {
@@ -268,13 +314,24 @@ async function main() {
     if (!applied.ok) {
       throw new Error(`push failed: ${formatToolError(applied, '', applied)}`);
     }
-    writeFileSync(
+    const preservedNotesEpoch =
+      typeof applied.notesEpoch === 'number'
+        ? { notesEpoch: applied.notesEpoch }
+        : typeof lock.notesEpoch === 'number'
+          ? { notesEpoch: lock.notesEpoch }
+          : {};
+    writeFileAtomic(
       lockPath,
       JSON.stringify(
-        { artworkId: applied.artworkId, revisionId: applied.revisionId, canvasUrl: applied.canvasUrl },
+        {
+          artworkId: applied.artworkId,
+          revisionId: applied.revisionId,
+          ...preservedNotesEpoch,
+        },
         null,
         2
-      ) + '\n'
+      ) + '\n',
+      0o600
     );
     console.log(`Pushed ${applied.artworkId} -> ${applied.revisionId}`);
   }
