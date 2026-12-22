@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "benty-nightly",
-  "version": "0.6.0-nightly.20261221.4153967",
+  "version": "0.6.0-nightly.20261222.5963090",
   "description": "[Nightly] Create editable posters, key visuals and Amazon A+ pages. Benty uses the built-in image tool of the current Codex App or Antigravity App session when available.",
   "author": {
     "name": "Benty Studio",
