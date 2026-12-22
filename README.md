@@ -13,7 +13,7 @@ No manual config editing required. Paste the prompt for your app directly into y
 ```text
 Install Benty MCP and its design skill for me in Codex:
 1. Add the remote Streamable HTTP MCP server "benty" with url = "https://api.benty.space/mcp" to ~/.codex/config.toml (use OAuth 2.1 browser sign-in by default, or bearer_token_env_var = "BENTY_API_KEY" if I provide a key).
-2. Download https://raw.githubusercontent.com/LeonEthan/benty-plugin/main/skills/benty/SKILL.md to ~/.codex/skills/benty/SKILL.md.
+2. Download https://raw.githubusercontent.com/LeonEthan/benty-plugin/main/skills/benty/SKILL.md to ~/.codex/skills/benty/SKILL.md, plus its references https://raw.githubusercontent.com/LeonEthan/benty-plugin/main/skills/benty/references/aplus-golden-patterns.md and https://raw.githubusercontent.com/LeonEthan/benty-plugin/main/skills/benty/references/aplus-dual-playbooks.md into ~/.codex/skills/benty/references/.
 3. Confirm once installed so I can reload Codex App and start designing with Benty.
 ```
 
@@ -22,13 +22,13 @@ Install Benty MCP and its design skill for me in Codex:
 ```text
 Install Benty MCP and its design skill for me in Antigravity:
 1. Add the remote Streamable HTTP MCP server "benty" with "url": "https://api.benty.space/mcp" under "mcpServers" in ~/.gemini/config/mcp_config.json (use OAuth 2.1 browser sign-in by default, or an Authorization Bearer header if I provide a key).
-2. Download https://raw.githubusercontent.com/LeonEthan/benty-plugin/main/skills/benty/SKILL.md to ~/.gemini/config/skills/benty/SKILL.md.
+2. Download https://raw.githubusercontent.com/LeonEthan/benty-plugin/main/skills/benty/SKILL.md to ~/.gemini/config/skills/benty/SKILL.md, plus its references https://raw.githubusercontent.com/LeonEthan/benty-plugin/main/skills/benty/references/aplus-golden-patterns.md and https://raw.githubusercontent.com/LeonEthan/benty-plugin/main/skills/benty/references/aplus-dual-playbooks.md into ~/.gemini/config/skills/benty/references/.
 3. Confirm once installed so I can reload Antigravity App and start designing with Benty.
 ```
 
 ## 2. Direct Studio Canvas, Account & Credentials
 
-- **Direct Studio Canvas**: open `https://api.benty.space/studio` to jump straight into a clean blank canvas — choose Poster (`3:4`, `1:1`, `9:16`, `16:9`, `A4`) or Amazon A+ (`970×2680`, `970×600`, `970×300`, `1464×600`) presets or custom dimensions right on the canvas, with Smart Reflow resizing anytime mid-design.
+- **Direct Studio Canvas**: open `https://api.benty.space/studio` to jump straight into a clean blank canvas — choose Poster (`3:4`, `1:1`, `9:16`, `16:9`, `A4`) or official Amazon A+ (`970×3000`, `970×2700`, `970×1800`, `970×600`, `970×300`, Premium `1464×600`/`1464×3000`/`1464×4200`/`600×450`, Brand Story `1464×625`/`463×625`) presets or custom dimensions right on the canvas, with Smart Reflow resizing and compliant per-module ZIP export anytime.
 - **Studio Console**: open `https://api.benty.space/console` (or `https://benty.space`) to:
   - Sign in or create a permanent **Free** Benty MCP workspace (`$0`, no payment card needed — live and open), and view **Pro** (`$12 USD / month`, checkout opening after payment review completes) plan details;
   - Copy 1-click Agent setup prompts for Codex App and Antigravity App;
@@ -99,7 +99,7 @@ url = "https://api.benty.space/mcp"
 bearer_token_env_var = "BENTY_API_KEY"
 ```
 
-Copy `skills/benty/SKILL.md` into `~/.codex/skills/benty/SKILL.md`.
+Copy `skills/benty/SKILL.md` into `~/.codex/skills/benty/SKILL.md` and `skills/benty/references/*.md` into `~/.codex/skills/benty/references/`.
 
 > **Codex Sandbox Note**: Under Codex's default `workspace-write` sandbox (`network_access=false`), local reference images ≤ 2 MiB can be uploaded via `design_asset_upload_inline`. For assets 2–16 MiB, enable network access so the shell can `curl -T` to the presigned staging URL.
 
@@ -117,7 +117,7 @@ Add Benty as a remote Streamable HTTP MCP server in `~/.gemini/config/mcp_config
 }
 ```
 
-Copy `skills/benty/SKILL.md` into `~/.gemini/config/skills/benty/SKILL.md` (or `.agents/skills/benty/SKILL.md` in your workspace).
+Copy `skills/benty/SKILL.md` into `~/.gemini/config/skills/benty/SKILL.md` and `skills/benty/references/*.md` into `~/.gemini/config/skills/benty/references/` (or `.agents/skills/benty/` in your workspace).
 
 ### Local Development Override
 
@@ -131,7 +131,7 @@ To test against a local self-hosted Benty server at `http://127.0.0.1:4080/mcp`:
 ## 3. Obsidian Studio Workbench (Poster & Amazon A+ 970px)
 
 - Every artwork creation or revision returns both `canvasUrl` and `embedCanvasUrl` on `https://canvas.benty.space/a/...` (`#token=...`, scrubbed from the URL bar on load).
-- **Layout-First (`0 GEN`) or Host-App Pixel Workflow**: design Swiss 6-column poster layouts (`3:4`, `1:1`, `9:16`) or product-driven **Amazon A+ 970px** e-commerce pages (`aplusPlan` with verified `970×600` / `970×300` static image modules, `moduleOrder` in-place module reordering, brief → editable `0 GEN` layout confirmation → Hero visual & S/L/P reference lock → per-slot generation or user-supplied photos, omitting ungrounded spec tables and keeping text, charts, and tables independently editable) with zero image generation before layout approval.
+- **Dual Amazon A+ 970px Playbooks & Poster Workbench**: design Swiss 6-column poster layouts (`3:4`, `1:1`, `9:16`) or product-driven **Amazon A+ 970px** e-commerce pages (`aplusPlan` with verified `970×600` / `970×300` static image modules, `moduleOrder` in-place module reordering, omitting ungrounded spec tables and keeping text, charts, and tables independently editable). Routes by user intent: **Bottom-up (Layout-First `0 GEN`)** borrows reference structure with zero image generation before layout approval, then fills slots sequentially with S/L/P references or user-supplied photos; **Top-down (Full-Visual-First)** generates a cohesive full-length visual draft first via the host app's built-in image tool, preserves the master visual for comparison, and slices/reconstructs editable backgrounds, key product cutouts, and text layers via `design_aplus_ingest_master` (with honest feasibility/limitation checks and Bottom-up fallback).
 - **Single-Render Multi-Module ZIP Export (`design_export_modules`)**: render an Amazon A+ revision once, slice each validated `970×600` / `970×300` module in order into a downloadable ZIP (`1` cloud render per export total; watermark-free `1×` on Free, `1×`/`2×`/`3×` on Pro) for manual upload in Amazon Seller Central A+ Content Manager (Benty exports static images only and does not automatically submit to Amazon).
 - **Layer Inspection, Surface Flow & Photometric Relight**: pre-scan and suggest candidate regions via `design_decompose_scan` and `design_suggest_layers`, generate or separate image layers in Codex App or Antigravity App via the host app's built-in image tool and upload them into editable canvas layers (direct server-side `design_layer_decompose` is disabled with `DIRECT_IMAGE_MODEL_DISABLED`), toggle local **Surface Flow** physical depth-and-normal SVG conforming (`Final / Split / UV`), and run local **Photometric Relight/Refine** (`0.00%` outside-halo drift) while keeping underlying layers editable.
 - **S/L/P Reference Lineage & Brush Region Masks**: lock Subject / Lighting / Palette chips across A+ modules, re-sync only drifted modules, or paint a region mask directly on canvas (**Save region**) so your next prompt in Codex App or Antigravity App targets that exact area.
