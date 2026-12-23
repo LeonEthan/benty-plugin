@@ -1,6 +1,6 @@
 # Benty Nightly MCP & Design Skill (Codex App & Antigravity App)
 
-> **Nightly Preview Channel (`benty-nightly` v0.6.0-nightly.20261223.99ca206)** targeting `https://api.benty.space/mcp`.
+> **Nightly Preview Channel (`benty-nightly` v0.6.0-nightly.20261223.23c6a1d)** targeting `https://api.benty.space/mcp`.
 > Keep stable `benty` and `benty-nightly` mutually exclusive in the same host session so your Agent does not load duplicate MCP tools or skills. For the stable release, use the `main` branch of `LeonEthan/benty-plugin`.
 
 Benty uses the built-in image tool available in your signed-in Codex App or Antigravity App session by default. Connect your Benty workspace once. Generating images with your app requires no separate image provider login or API key. Availability and limits depend on the host session. If the tool is unavailable, continue with editable layouts or your own images. Benty never switches to a paid API automatically.
@@ -16,7 +16,7 @@ No manual config editing required. Paste the prompt for your app directly into y
 ```text
 Install Benty Nightly MCP and its design skill for me in Codex:
 1. Add the remote Streamable HTTP MCP server "benty-nightly" with url = "https://api.benty.space/mcp" to ~/.codex/config.toml (use OAuth 2.1 browser sign-in by default, or bearer_token_env_var = "BENTY_API_KEY" if I provide a key).
-2. Download https://raw.githubusercontent.com/LeonEthan/benty-plugin/nightly/skills/benty-nightly/SKILL.md to ~/.codex/skills/benty-nightly/SKILL.md, plus its references https://raw.githubusercontent.com/LeonEthan/benty-plugin/nightly/skills/benty-nightly/references/aplus-golden-patterns.md and https://raw.githubusercontent.com/LeonEthan/benty-plugin/nightly/skills/benty-nightly/references/aplus-dual-playbooks.md into ~/.codex/skills/benty-nightly/references/.
+2. Download https://raw.githubusercontent.com/LeonEthan/benty-plugin/nightly/skills/benty-nightly/SKILL.md to ~/.codex/skills/benty-nightly/SKILL.md.
 3. Confirm once installed so I can reload Codex App and start testing Benty Nightly (disable stable `benty` first so duplicate tools are not active).
 ```
 
@@ -25,7 +25,7 @@ Install Benty Nightly MCP and its design skill for me in Codex:
 ```text
 Install Benty Nightly MCP and its design skill for me in Antigravity:
 1. Add the remote Streamable HTTP MCP server "benty-nightly" with "url": "https://api.benty.space/mcp" under "mcpServers" in ~/.gemini/config/mcp_config.json (use OAuth 2.1 browser sign-in by default, or an Authorization Bearer header if I provide a key).
-2. Download https://raw.githubusercontent.com/LeonEthan/benty-plugin/nightly/skills/benty-nightly/SKILL.md to ~/.gemini/config/skills/benty-nightly/SKILL.md, plus its references https://raw.githubusercontent.com/LeonEthan/benty-plugin/nightly/skills/benty-nightly/references/aplus-golden-patterns.md and https://raw.githubusercontent.com/LeonEthan/benty-plugin/nightly/skills/benty-nightly/references/aplus-dual-playbooks.md into ~/.gemini/config/skills/benty-nightly/references/.
+2. Download https://raw.githubusercontent.com/LeonEthan/benty-plugin/nightly/skills/benty-nightly/SKILL.md to ~/.gemini/config/skills/benty-nightly/SKILL.md.
 3. Confirm once installed so I can reload Antigravity App and start testing Benty Nightly (disable stable `benty` first so duplicate tools are not active).
 ```
 
@@ -102,7 +102,7 @@ url = "https://api.benty.space/mcp"
 bearer_token_env_var = "BENTY_API_KEY"
 ```
 
-Copy `skills/benty-nightly/SKILL.md` into `~/.codex/skills/benty-nightly/SKILL.md` and `skills/benty-nightly/references/*.md` into `~/.codex/skills/benty-nightly/references/`.
+Copy `skills/benty-nightly/SKILL.md` into `~/.codex/skills/benty-nightly/SKILL.md`.
 
 > **Codex Sandbox Note**: Under Codex's default `workspace-write` sandbox (`network_access=false`), local reference images ≤ 2 MiB can be uploaded via `design_asset_upload_inline`. For assets 2–16 MiB, enable network access so the shell can `curl -T` to the presigned staging URL.
 
@@ -120,7 +120,7 @@ Add Benty as a remote Streamable HTTP MCP server in `~/.gemini/config/mcp_config
 }
 ```
 
-Copy `skills/benty-nightly/SKILL.md` into `~/.gemini/config/skills/benty-nightly/SKILL.md` and `skills/benty-nightly/references/*.md` into `~/.gemini/config/skills/benty-nightly/references/` (or `.agents/skills/benty-nightly/` in your workspace).
+Copy `skills/benty-nightly/SKILL.md` into `~/.gemini/config/skills/benty-nightly/SKILL.md` (or `.agents/skills/benty-nightly/SKILL.md` in your workspace).
 
 ### Local Development Override
 
