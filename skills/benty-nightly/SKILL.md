@@ -5,7 +5,7 @@ description: "[Nightly] Design Amazon A+ Content (Standard 970px, Premium 1464px
 
 # Benty Studio (Nightly)
 
-> Nightly channel `benty-nightly` (`v0.6.0-nightly.20261230.4ead3a4`, MCP endpoint `https://api.benty.space/mcp`). Keep stable `benty` disabled in the same host session so duplicate tools and skills are not loaded simultaneously.
+> Nightly channel `benty-nightly` (`v0.6.0-nightly.20261230.6b2df5c`, MCP endpoint `https://api.benty.space/mcp`). Keep stable `benty` disabled in the same host session so duplicate tools and skills are not loaded simultaneously.
 
 Benty hosts editable canvases, storage, revisions, CJK fonts, QA, exports. Pass `guidanceVersion: "v1"` for playbooks.
 
