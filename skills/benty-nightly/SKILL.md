@@ -5,7 +5,7 @@ description: "[Nightly] Design Amazon A+ Content (970px, 1464px/600px, Amazon Br
 
 # Benty Studio (Nightly)
 
-> Nightly channel `benty-nightly` (`v0.6.0-nightly.20270101.29eadd6`, MCP endpoint `https://api.benty.space/mcp`). Keep stable `benty` disabled in the same host session so duplicate tools and skills are not loaded simultaneously.
+> Nightly channel `benty-nightly` (`v0.6.0-nightly.20270101.1e72173`, MCP endpoint `https://api.benty.space/mcp`). Keep stable `benty` disabled in the same host session so duplicate tools and skills are not loaded simultaneously.
 
 Canvases, storage, revisions, CJK fonts, QA, exports. Pass `guidanceVersion: "v1"`.
 
