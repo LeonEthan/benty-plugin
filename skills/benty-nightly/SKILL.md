@@ -5,7 +5,7 @@ description: "[Nightly] Design Amazon A+ Content (970px, 1464px/600px, Amazon Br
 
 # Benty Studio (Nightly)
 
-> Nightly channel `benty-nightly` (`v0.6.0-nightly.20270101.4d0f918`, MCP endpoint `https://api.benty.space/mcp`). Keep stable `benty` disabled in the same host session so duplicate tools and skills are not loaded simultaneously.
+> Nightly channel `benty-nightly` (`v0.6.0-nightly.20270101.29eadd6`, MCP endpoint `https://api.benty.space/mcp`). Keep stable `benty` disabled in the same host session so duplicate tools and skills are not loaded simultaneously.
 
 Canvases, storage, revisions, CJK fonts, QA, exports. Pass `guidanceVersion: "v1"`.
 
@@ -26,7 +26,7 @@ Without `guidance`, follow invariants above (`0 GEN` if uncertain):
 - **New A+/Poster**: `design_aplus_route(..., visualStudy?, guidanceVersion: "v1")` first; `design_create` accepts `guidanceVersion: "v1"`.
 - **Tools** (`guidanceVersion: "v1"`): `design_pull_commands`, `design_decompose_scan`, `design_aplus_layout_guide`, `design_image_brief` (`design_slot_generate`/`design_slots_sync`/`design_asset_generate`/`design_asset_edit`), `design_inspect_canvas`, `design_export`, `design_export_modules`.
 - **Layout**: Pure MOSS Layout JSON (`mossLayout`, `label="text"` safe zones, no wireframe image).
-- **CAS & Split**: `expectedRevisionId` on `design_patch`; refresh on conflict. Commit confirmed Split (plate + cutouts + hosted `root.customFonts`) in ONE `design_patch` (`completeSplit` + `expectedNotesEpoch`; never `clearAnnotationIds`). For unsplit non-preset single uploads (custom-size A+ strip, poster, KV, ad), inspect and proactively call `design_suggest_layers` with macro visual-module `[0,1]` `bbox`es so Stage 1 Split shows selectable visual areas immediately.
+- **CAS & Split**: `expectedRevisionId` on `design_patch`; refresh on conflict. Commit confirmed Split (plate + cutouts + hosted `root.customFonts`) in ONE `design_patch` (`completeSplit` + `expectedNotesEpoch`; never `clearAnnotationIds`). Split uses one unified path (never assume equal-height A+ bands; no Instant N-module Split — A+ ZIP slicing is Export-only): first Split entry auto-dispatches one-shot `analyzeOnly` detection; inspect and call `design_suggest_layers` with real non-uniform `[0,1]` visual-module `bbox`es (pass `explicitRedetect: true` only on explicit Re-detect).
 
 ## Surface, Renders & Plans
 
