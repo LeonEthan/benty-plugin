@@ -48,7 +48,7 @@ Explicit constraints (`"不生图"`, `"禁止生图"`, `"先排版"`, `"先看�
 ## Split: Layer Extraction & Atomic completeSplit
 
 - Keep the finished artwork unified until the user clicks **Split** (`mode: "decompose"`) or asks to edit specific parts.
-- **`analyzeOnly: true`** ("Find objects with Agent"): run `design_decompose_scan` / `design_suggest_layers` and return suggestions with **zero** canvas edits.
+- **`analyzeOnly: true`** (one-shot auto-detect on first Split entry, or explicit **Re-detect sections** with `explicitRedetect: true`): run `design_decompose_scan` / `design_suggest_layers` with real non-uniform visual-module `[0,1]` `bbox`es and **zero** canvas edits. Never assume equal-height A+ bands; A+ multi-module ZIP export slicing lives strictly in Export (`design_export_modules`).
 - **Confirmed raster Split**:
   1. Generate clean opaque background plate + transparent RGBA foreground sub-image(s) in parallel (unique canonical filenames). Upload the full-size opaque plate **without** matting or trimming (`POST /mcp/upload?filename=plate_v1.png`); apply `matting=auto_border&tolerance=10&trim=1` (or `trim=1` on RGBA outputs) **only** to foreground cutouts. Verify plate dimensions and opacity before committing.
   2. Commit plate replacement + child foreground/text layers + newly needed hosted `root.customFonts` in **ONE `design_patch`** (do **not** split `root.customFonts` into a separate pre-patch first, because bumping `revisionId` invalidates the queued Split command's `baseRevisionId`).
