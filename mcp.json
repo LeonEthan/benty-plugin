@@ -3,7 +3,7 @@
   "mcpServers": {
     "benty-nightly": {
       "type": "streamable-http",
-      "url": "https://api.benty.space/mcp"
+      "url": "https://api.benty.space/mcp/progressive"
     }
   }
 }

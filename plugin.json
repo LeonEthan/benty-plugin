@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "benty-nightly",
-  "version": "0.6.0-nightly.20270101.037f038",
+  "version": "0.6.0-nightly.20270101.d8a43e8",
   "description": "[Nightly] Design Amazon A+ Content (Standard 970px, Premium 1464px/600px, Amazon Brand Story), posters, and key visuals on an editable canvas. Uses the built-in image tool of the current Codex App or Antigravity App session when available.",
   "author": {
     "name": "Benty Studio",
@@ -29,7 +29,7 @@
       "interface": {
         "displayName": "Benty Nightly",
         "shortDescription": "Nightly posters & A+ canvas",
-        "longDescription": "Nightly preview channel for real-world testing against https://api.benty.space/mcp. Disable stable Benty while testing Benty Nightly so your host does not load duplicate tools.\n\nDesign Amazon A+ Content (Standard 970px, Premium 1464px/600px, Amazon Brand Story, multi-module layout plans), layered posters, and key visuals. Start with an editable layout or generate artwork with the image tool already available in your app. No separate image provider sign-in is required for built-in generation.\n\nEdit text and images independently, fill layout slots with reference images, annotate regions and export watermark-free 1× PNG and JPEG deliverables.",
+        "longDescription": "Nightly preview channel for real-world testing against https://api.benty.space/mcp/progressive. Disable stable Benty while testing Benty Nightly so your host does not load duplicate tools.\n\nDesign Amazon A+ Content (Standard 970px, Premium 1464px/600px, Amazon Brand Story, multi-module layout plans), layered posters, and key visuals. Start with an editable layout or generate artwork with the image tool already available in your app. No separate image provider sign-in is required for built-in generation.\n\nEdit text and images independently, fill layout slots with reference images, annotate regions and export watermark-free 1× PNG and JPEG deliverables.",
         "developerName": "Benty Studio",
         "category": "Creativity",
         "capabilities": [

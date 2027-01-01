@@ -1,6 +1,6 @@
 # Benty Nightly MCP & Design Skill (Codex App & Antigravity App)
 
-> **Nightly Preview Channel (`benty-nightly` v0.6.0-nightly.20270101.037f038)** targeting `https://api.benty.space/mcp`.
+> **Nightly Preview Channel (`benty-nightly` v0.6.0-nightly.20270101.d8a43e8)** targeting `https://api.benty.space/mcp/progressive`.
 > Keep stable `benty` and `benty-nightly` mutually exclusive in the same host session so your Agent does not load duplicate MCP tools or skills. For the stable release, use the `main` branch of `LeonEthan/benty-plugin`.
 
 Benty uses the built-in image tool available in your signed-in Codex App or Antigravity App session by default. Connect your Benty workspace once. Generating images with your app requires no separate image provider login or API key. Availability and limits depend on the host session. If the tool is unavailable, continue with editable layouts or your own images. Benty never switches to a paid API automatically.
@@ -15,7 +15,7 @@ No manual config editing required. Paste the prompt for your app directly into y
 
 ```text
 Install Benty Nightly MCP and its design skill for me in Codex:
-1. Add the remote Streamable HTTP MCP server "benty-nightly" with url = "https://api.benty.space/mcp" to ~/.codex/config.toml (use OAuth 2.1 browser sign-in by default, or bearer_token_env_var = "BENTY_API_KEY" if I provide a key).
+1. Add the remote Streamable HTTP MCP server "benty-nightly" with url = "https://api.benty.space/mcp/progressive" to ~/.codex/config.toml (use OAuth 2.1 browser sign-in by default, or bearer_token_env_var = "BENTY_API_KEY" if I provide a key).
 2. Download https://raw.githubusercontent.com/LeonEthan/benty-plugin/nightly/skills/benty-nightly/SKILL.md to ~/.codex/skills/benty-nightly/SKILL.md.
 3. Confirm once installed so I can reload Codex App and start testing Benty Nightly (disable stable `benty` first so duplicate tools are not active).
 ```
@@ -24,7 +24,7 @@ Install Benty Nightly MCP and its design skill for me in Codex:
 
 ```text
 Install Benty Nightly MCP and its design skill for me in Antigravity:
-1. Add the remote Streamable HTTP MCP server "benty-nightly" with "url": "https://api.benty.space/mcp" under "mcpServers" in ~/.gemini/config/mcp_config.json (use OAuth 2.1 browser sign-in by default, or an Authorization Bearer header if I provide a key).
+1. Add the remote Streamable HTTP MCP server "benty-nightly" with "url": "https://api.benty.space/mcp/progressive" under "mcpServers" in ~/.gemini/config/mcp_config.json (use OAuth 2.1 browser sign-in by default, or an Authorization Bearer header if I provide a key).
 2. Download https://raw.githubusercontent.com/LeonEthan/benty-plugin/nightly/skills/benty-nightly/SKILL.md to ~/.gemini/config/skills/benty-nightly/SKILL.md.
 3. Confirm once installed so I can reload Antigravity App and start testing Benty Nightly (disable stable `benty` first so duplicate tools are not active).
 ```
@@ -90,7 +90,7 @@ agy plugin install https://github.com/LeonEthan/benty-plugin/tree/nightly
 ```sh
 export BENTY_API_KEY="benty_live_..."
 codex mcp add benty-nightly \
-  --url https://api.benty.space/mcp \
+  --url https://api.benty.space/mcp/progressive \
   --bearer-token-env-var BENTY_API_KEY
 ```
 
@@ -98,7 +98,7 @@ Or add to `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.benty-nightly]
-url = "https://api.benty.space/mcp"
+url = "https://api.benty.space/mcp/progressive"
 bearer_token_env_var = "BENTY_API_KEY"
 ```
 
@@ -114,7 +114,7 @@ Add Benty as a remote Streamable HTTP MCP server in `~/.gemini/config/mcp_config
 {
   "mcpServers": {
     "benty-nightly": {
-      "url": "https://api.benty.space/mcp"
+      "url": "https://api.benty.space/mcp/progressive"
     }
   }
 }
