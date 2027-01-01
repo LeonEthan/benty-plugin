@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "benty-nightly",
-  "version": "0.6.0-nightly.20270101.9106268",
+  "version": "0.6.0-nightly.20270101.bd1c129",
   "description": "[Nightly] Design Amazon A+ Content (Standard 970px, Premium 1464px/600px, Amazon Brand Story), posters, and key visuals on an editable canvas. Uses the built-in image tool of the current Codex App or Antigravity App session when available.",
   "author": {
     "name": "Benty Studio",

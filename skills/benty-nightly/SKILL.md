@@ -5,7 +5,7 @@ description: "[Nightly] Design Amazon A+ Content (970px, 1464px/600px, Amazon Br
 
 # Benty Studio (Nightly)
 
-> Nightly channel `benty-nightly` (`v0.6.0-nightly.20270101.9106268`, MCP endpoint `https://api.benty.space/mcp/progressive`). Keep stable `benty` disabled in the same host session so duplicate tools and skills are not loaded simultaneously.
+> Nightly channel `benty-nightly` (`v0.6.0-nightly.20270101.bd1c129`, MCP endpoint `https://api.benty.space/mcp/progressive`). Keep stable `benty` disabled in the same host session so duplicate tools and skills are not loaded simultaneously.
 
 7 progressive tools + `benty://help/<topic>`. Pass `guidanceVersion: "v1"` in `paramsJson`.
 
