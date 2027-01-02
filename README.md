@@ -1,6 +1,6 @@
 # Benty Nightly MCP & Design Skill (Codex App & Antigravity App)
 
-> **Nightly Preview Channel (`benty-nightly` v0.6.0-nightly.20270101.bd1c129)** targeting `https://api.benty.space/mcp/progressive`.
+> **Nightly Preview Channel (`benty-nightly` v0.6.0-nightly.20270102.accdeda)** targeting `https://api.benty.space/mcp/progressive`.
 > Keep stable `benty` and `benty-nightly` mutually exclusive in the same host session so your Agent does not load duplicate MCP tools or skills. For the stable release, use the `main` branch of `LeonEthan/benty-plugin`.
 
 Benty uses the built-in image tool available in your signed-in Codex App or Antigravity App session by default. Connect your Benty workspace once. Generating images with your app requires no separate image provider login or API key. Availability and limits depend on the host session. If the tool is unavailable, continue with editable layouts or your own images. Benty never switches to a paid API automatically.
